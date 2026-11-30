@@ -43,6 +43,7 @@ message FeatureFlags {
   bool app_dark_theme = 12 [(is_launch_controlled) = true];
   bool app_has_premium = 2;
   bool app_is_ai_importer_available = 3 [(is_launch_controlled) = true];
+  bool app_is_beta_tester = 89;
   bool app_is_check_teacher_endpoint_available = 4 [(is_launch_controlled) = true];
   bool app_is_new_storing_of_prices_available = 6 [(is_launch_controlled) = true];
   bool app_is_onboarding_checklist_available = 84 [(is_launch_controlled) = true];
