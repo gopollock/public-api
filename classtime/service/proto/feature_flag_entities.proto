@@ -132,6 +132,7 @@ message UserGroupType {
     bool group_with_ai_comments_enabled = 21;
     bool group_with_ai_validation_disabled = 18;
     bool group_with_disabled_websockets = 19;
+    bool group_with_onboarding_checklist = 28;
     bool group_with_organization = 7;
     bool group_with_organization_collaboration = 8;
     bool group_with_premium_subscription = 9;
