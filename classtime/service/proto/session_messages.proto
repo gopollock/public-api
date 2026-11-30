@@ -437,7 +437,7 @@ message CheckSessionHealthRequest {
 }
 
 message CheckSessionHealthResponse {
-  reserved 7, 8;
+  reserved 7, 8, 13;
 
   string code = 1;
   string title = 2;
@@ -449,7 +449,6 @@ message CheckSessionHealthResponse {
   google.protobuf.Timestamp opens_at = 10;
   google.protobuf.Duration time_until_open = 11;
   google.protobuf.Duration time_until_close = 12;
-  repeated classtime.service.common.FeatureFlag feature_flags = 13;
   SessionType session_type = 14;
   bool is_logout_on_marked_as_done_enabled = 15;
   classtime.service.featureflag.api.Theme theme = 16;
