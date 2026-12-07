@@ -536,3 +536,11 @@ message DeleteRubricTemplateRequest {
 }
 
 message DeleteRubricTemplateResponse {}
+
+message GenerateQuestionRubricRequest {
+  classtime.service.question.api.Question question = 1;
+}
+
+message GenerateQuestionRubricResponse {
+  string rubric = 1;
+}
