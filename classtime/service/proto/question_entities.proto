@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package classtime.service.question.api;
 
-import "common_messages.proto";
 import "entity_store_messages.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -24,6 +23,10 @@ enum QuestionKind {
   ESSAY = 10;
 }
 
+message GradingPoint {
+  int32 points_centis = 1; // Points multiplied by a factor 100
+}
+
 message QuestionImage {
   string cloudinary_ref = 1;
   string source = 2;
@@ -41,7 +44,7 @@ message QuestionInfo {
   QuestionKind kind = 2;
   string content_draftjs = 14;
   string provider = 4;
-  classtime.service.common.GradingPoint max_points = 5; // was: 'weight'
+  GradingPoint max_points = 5; // was: 'weight'
   string video_url = 6;
   bool is_onboarding = 7;
   string onboarding_id = 8;
@@ -330,9 +333,9 @@ enum Correctness {
 
 message Evaluation {
   reserved 1, 4;
-  classtime.service.common.GradingPoint grading_points = 2; // Actual points given for the answer.
-  classtime.service.common.GradingPoint manual_grading_points = 3; // Points manually set.
-  classtime.service.common.GradingPoint automatic_grading_points = 7; // Points automatically computed.
+  GradingPoint grading_points = 2; // Actual points given for the answer.
+  GradingPoint manual_grading_points = 3; // Points manually set.
+  GradingPoint automatic_grading_points = 7; // Points automatically computed.
   repeated GapEvaluation evaluation_gap = 5;
   string evaluation_explanation = 6;
   repeated HotspotPointEvaluation evaluation_hotspot = 8;
@@ -347,7 +350,7 @@ message PartialEvaluation {
 
 message AiPrediction {
   Correctness correctness = 1;
-  classtime.service.common.GradingPoint grading_points = 2;
+  GradingPoint grading_points = 2;
   string reasoning = 3;
   int32 rubric_version = 4;
 }
@@ -357,7 +360,7 @@ message Answer {
   reserved 2, 100;
   classtime.entity.EntityRef question = 1;
   google.protobuf.Timestamp created_at = 3;
-  classtime.service.common.GradingPoint bonus = 6;
+  GradingPoint bonus = 6;
   classtime.entity.EntityRef manual_evaluation_with_embedding = 7;
   bool is_auto_submitted = 8;
   AiPrediction ai_prediction = 21;
@@ -412,7 +415,7 @@ message EvaluationMapEntry {
   string answer_id = 1;
   classtime.service.question.api.Evaluation evaluation = 2;
   google.protobuf.Timestamp created_at = 3;
-  classtime.service.common.GradingPoint bonus = 6;
+  GradingPoint bonus = 6;
 }
 
 message EvaluationMap {
@@ -431,7 +434,7 @@ message ManualEvaluation {
   message Evaluation {
     oneof evaluation {
       bool is_correct = 1;
-      classtime.service.common.GradingPoint manual_grading_points = 2;
+      GradingPoint manual_grading_points = 2;
     }
   }
 
@@ -461,7 +464,7 @@ message AnswerSummary {
   // Note: 'explanation' field in Evaluation is empty
   classtime.service.question.api.Evaluation evaluation = 11;
   // Note: The 'bonus' and 'created_at' fields are set only for the new SessionService implementation
-  classtime.service.common.GradingPoint bonus = 12;
+  GradingPoint bonus = 12;
   google.protobuf.Timestamp created_at = 13;
   bool is_auto_submitted = 14;
   // TODO(https://app.asana.com/0/1177833412654353/1208707421467338/f) Temporary field, remove

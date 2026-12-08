@@ -26,7 +26,7 @@ message QuestionInfo {
   classtime.service.question.api.QuestionKind kind = 3;
   google.protobuf.Timestamp created_at = 4;
   google.protobuf.Timestamp modified_at = 5;
-  classtime.service.common.GradingPoint weight = 6;
+  classtime.service.question.api.GradingPoint weight = 6;
   bool is_poll = 7;
   bool is_archived = 8;
   bool is_shared = 9;

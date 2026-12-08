@@ -48,7 +48,7 @@ message ResultsSharingSettings {
 }
 
 message GradingScaleEntry {
-  classtime.service.common.GradingPoint points_needed = 1;
+  classtime.service.question.api.GradingPoint points_needed = 1;
   string numeric_grade = 2;
   string letter_grade = 3;
   string text_descriptor = 4;
@@ -179,7 +179,7 @@ message Session {
 
   classtime.entity.EntityRef question_bank_ref = 19;
   repeated classtime.service.question.api.QuestionGroup question_groups = 5;
-  classtime.service.common.GradingPoint total_points = 23;
+  classtime.service.question.api.GradingPoint total_points = 23;
 
   repeated classtime.entity.EntityRef reflection_questions = 16; // References ReflectionQuestion to order them.
 

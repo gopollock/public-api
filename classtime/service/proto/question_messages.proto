@@ -56,7 +56,7 @@ message QuestionSetInfo {
   string id = 1;
   string title = 2;
   int32 question_count = 3;
-  classtime.service.common.GradingPoint max_points = 4;
+  GradingPoint max_points = 4;
   string parent_folder_id = 5;
   bool is_shared = 6;
   bool is_readonly = 7;
