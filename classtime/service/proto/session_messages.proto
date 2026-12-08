@@ -22,7 +22,7 @@ message SessionInfo {
     int32 partially_correct_answers_count = 3;
     int32 fully_correct_answers_count = 4;
     int32 fully_wrong_answers_count = 5;
-    classtime.service.common.GradingPoint earned_points = 6;
+    classtime.service.question.api.GradingPoint earned_points = 6;
   }
 
   reserved 4, 7, 10, 14, 15, 17, 18, 20, 23, 24;
@@ -51,7 +51,7 @@ message SessionInfo {
   // Derived from calling Participant's Answers, only set for students:
   AnswersStats answers_stats = 16;
   int32 question_count = 21;
-  classtime.service.common.GradingPoint total_points = 25;
+  classtime.service.question.api.GradingPoint total_points = 25;
 }
 
 message SessionParticipantInfo {
@@ -389,7 +389,7 @@ message GradeAnswersRequest {
   message GradedAnswer {
     reserved 2, 4;
     string answer_id = 1;
-    classtime.service.common.GradingPoint grading_points = 3;
+    classtime.service.question.api.GradingPoint grading_points = 3;
   }
 
   string question_id = 4;
@@ -663,11 +663,11 @@ message GetGradingScaleSystemRequest {
   reserved 3, 4, 5, 6;
   GradingScaleKind grading_scale_kind = 1;
   Granularity granularity = 2;
-  classtime.service.common.GradingPoint total_session_points = 7;
+  classtime.service.question.api.GradingPoint total_session_points = 7;
 
   message GradingScaleRange {
-    classtime.service.common.GradingPoint min_points = 1;
-    classtime.service.common.GradingPoint max_points = 2;
+    classtime.service.question.api.GradingPoint min_points = 1;
+    classtime.service.question.api.GradingPoint max_points = 2;
     string min_grade = 3;
     string max_grade = 4;
   }
