@@ -391,11 +391,10 @@ message GetMemberDataRealmResponse {
 }
 
 message GetOrCreateOrganizationRequest {
-  reserved 2, 6;
+  reserved 2, 5, 6;
   string title = 1;
   bool are_ai_comments_allowed = 3;
   classtime.service.featureflag.api.OrganizationGroup group = 4;
-  bool is_free_text_auto_validation_disabled = 5;
   string country_code = 7;
   classtime.service.featureflag.api.DataRealm data_realm = 8;
   string client_id = 9;
@@ -439,12 +438,12 @@ message DeleteAccountRequest {
 message DeleteAccountResponse {}
 
 message OrganizationSearchInfo {
+  reserved 6;
   string organization_id = 1;
   string title = 2;
   bool is_collaboration_disabled = 3;
   bool are_ai_comments_allowed = 4;
   bool is_account_extension_disabled = 5;
-  bool is_free_text_auto_validation_disabled = 6;
   bool is_premium_enabled = 7;
   classtime.service.featureflag.api.OrganizationGroup group = 8;
   string country_code = 9;
