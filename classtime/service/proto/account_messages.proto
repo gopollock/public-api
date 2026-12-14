@@ -70,6 +70,7 @@ message OpenIdConnectAuthInfo {
   string code = 1;
   repeated string scope = 3;
   string error = 4;
+  string error_description = 5;
 }
 
 message EmailPasswordAuthInfo {
