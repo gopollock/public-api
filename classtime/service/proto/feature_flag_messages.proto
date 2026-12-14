@@ -45,6 +45,7 @@ message FeatureFlags {
   bool app_is_ai_importer_available = 3 [(is_launch_controlled) = true];
   bool app_is_beta_tester = 89;
   bool app_is_check_teacher_endpoint_available = 4 [(is_launch_controlled) = true];
+  bool app_is_customerly_api_v2_used = 90 [(is_launch_controlled) = true];
   bool app_is_new_storing_of_prices_available = 6 [(is_launch_controlled) = true];
   bool app_is_onboarding_checklist_available = 84 [(is_launch_controlled) = true];
   bool app_is_resources_menu_available = 13 [(is_launch_controlled) = true];
