@@ -45,6 +45,7 @@ message LoginRequest {
   bool is_login = 12;
   string eduplaces_link_id = 13;
   bool is_eduplaces_migration_login = 14;
+  bool is_eduplaces_link_login = 15;
   oneof login_info {
     OpenIdConnectLoginInfo open_id_connect = 7;
   }
