@@ -44,6 +44,21 @@ message ClassStudentInfo {
   bool is_subscribed_to_emails = 5;
 }
 
+message ClassStudent {
+  enum CreatedVia {
+    CREATED_VIA_UNSPECIFIED = 0;
+    CREATED_VIA_EMAIL_INVITATION = 1; // ClassService.addStudents by student_emails
+    CREATED_VIA_TEACHER_ADDED = 2; // ClassService.addStudents by account_ids
+    CREATED_VIA_JOIN_CODE = 3;
+    CREATED_VIA_ROSTER_SYNC = 4;
+    CREATED_VIA_GOOGLE_CLASSROOM_SYNC = 5;
+  }
+
+  classtime.entity.EntityRef account_ref = 1;
+  bool is_hidden = 2; // Hidden classes are listed separately and send no class emails to the student.
+  CreatedVia created_via = 3;
+}
+
 /**
  * Root entity holding a teacher's Google Classroom OAuth grant.
  */
