@@ -61,6 +61,19 @@ message UpdateClassInfoResponse {
   ClassInfo class_info = 1;
 }
 
+message ChangeClassStateRequest {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    STATE_ARCHIVED = 1;
+    STATE_RESTORED = 2;
+    STATE_DELETED = 3;
+  }
+  string class_id = 1;
+  State state = 2;
+}
+
+message ChangeClassStateResponse {}
+
 message GetCoTeachersRequest {
   string class_id = 1;
 }
