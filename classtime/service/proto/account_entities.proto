@@ -140,6 +140,7 @@ message AccountExtensionState {
   reserved 1;
   string account_extension_id = 2;
   bytes account_extension_secret_hash = 3;
+  string extended_account_cluster = 4;
 }
 
 message AccountExtensionInfo {

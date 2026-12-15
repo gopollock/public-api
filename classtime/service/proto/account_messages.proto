@@ -141,6 +141,34 @@ message AuthorizationResponse {
   string redirect_url = 1;
 }
 
+message AuthenticationSuccessData {
+  AuthenticationMethod auth_method = 1;
+  UserProfile auth_profile = 2;
+  classtime.service.common.Role auth_role = 3;
+  repeated string organization_titles = 4;
+  classtime.service.featureflag.api.OrganizationGroup organization_group = 5;
+  string organization_country_code = 6;
+  string eduplaces_access_token = 7;
+}
+
+message FinishSuccessfulAuthorizationRequest {
+  AuthorizationRequest authorize_request = 1;
+  AuthenticationSuccessData authorize_success_result = 2;
+  string account_extension_csrf_secret = 3;
+  string eduplaces_link_csrf_secret = 4;
+}
+
+message FinishSuccessfulAuthorizationResponse {
+  message RoleAuthToken {
+    classtime.service.common.Role role = 1;
+    string token = 2;
+  }
+
+  string redirect_url = 1;
+  repeated RoleAuthToken auth_tokens = 2;
+  string eduplaces_link_csrf_secret = 3;
+}
+
 message AccountInfoRequest {}
 
 message AuthenticationInfo {
