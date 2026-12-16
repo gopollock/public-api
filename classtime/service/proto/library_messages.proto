@@ -388,6 +388,7 @@ message GetQuestionSetShareTokenResponse {
 message ImportSharedQuestionSetRequest {
   string question_set_id = 1;
   string secret_link = 3;
+  string data_location = 4;
 
   // TODO(https://app.asana.com/1/29774015570538/project/1176787179185737/task/1216244677554412): Remove legacy field.
   string token = 2;
