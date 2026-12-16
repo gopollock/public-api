@@ -432,6 +432,12 @@ message GenerateSessionQuestionRubricRequest {
 
 message GenerateSessionQuestionRubricResponse {}
 
+enum DataLocation {
+  DATA_LOCATION_UNSPECIFIED = 0;
+  DATA_LOCATION_EU = 1;
+  DATA_LOCATION_US = 2;
+}
+
 message CheckSessionHealthRequest {
   string code = 1;
 }
@@ -454,6 +460,7 @@ message CheckSessionHealthResponse {
   classtime.service.featureflag.api.Theme theme = 16;
   string custom_logo = 17;
   bool is_nickname_auth_disabled = 18;
+  DataLocation data_location = 19;
 }
 
 message GetPusherConfigRequest {
