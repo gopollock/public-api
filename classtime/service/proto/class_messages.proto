@@ -64,6 +64,27 @@ message UpdateClassInfoResponse {
   ClassInfo class_info = 1;
 }
 
+message UpdateRosteredClassInfoRequest {
+  string class_id = 1;
+  string owner_account_id = 2;
+  string title = 3;
+  string subject = 4;
+  string grade = 5;
+  string period = 6;
+}
+
+message UpdateRosteredClassInfoResponse {
+  enum Outcome {
+    OUTCOME_UNSPECIFIED = 0;
+    OUTCOME_UPDATED = 1;
+    OUTCOME_UNCHANGED = 2;
+    OUTCOME_SKIPPED_ARCHIVED = 3;
+  }
+
+  ClassInfo class_info = 1;
+  Outcome outcome = 2;
+}
+
 message ChangeClassStateRequest {
   enum State {
     STATE_UNSPECIFIED = 0;
