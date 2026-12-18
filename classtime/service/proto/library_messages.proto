@@ -411,6 +411,8 @@ message SharedQuestionSetInfo {
   string title = 2;
   repeated classtime.service.question.api.Question questions = 3;
   string publisher_account_id = 4;
+  QuestionSet.PublicInfo public_info = 5;
+  classtime.entity.EntityRef derived_from_ref = 6;
 }
 
 message GetSharedQuestionSetResponse {
