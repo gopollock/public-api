@@ -166,6 +166,13 @@ message JoinClassResponse {
   ClassInfo class_info = 1;
 }
 
+message UpdateClassVisibilityRequest {
+  string class_id = 1;
+  bool is_hidden = 2;
+}
+
+message UpdateClassVisibilityResponse {}
+
 message GetGoogleClassroomAuthorizationUrlRequest {
   string account_id = 1;
 }

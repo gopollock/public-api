@@ -32,6 +32,7 @@ message ClassInfo {
   string grade = 16;
   string owner_classtime_id = 17;
   string period = 18;
+  bool is_hidden = 20; // Set only for the requesting student.
 }
 
 message ClassStudentInfo {
