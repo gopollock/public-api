@@ -152,13 +152,10 @@ message GetClassInfoResponse {
 message GetClassesRequest {}
 
 message GetClassesResponse {
-  message ClassInfo {
-    string id = 1;
-    bool is_owner = 2; // used for teacher
-    string code = 3;
-  }
+  reserved 1;
 
-  repeated ClassInfo classes = 1;
+  repeated ClassInfo classes = 2;
+  map<string, int32> student_count_by_class_id = 3;
 }
 
 message GetGoogleClassroomAuthorizationUrlRequest {
