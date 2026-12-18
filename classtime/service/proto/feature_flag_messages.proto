@@ -82,6 +82,8 @@ message FeatureFlags {
   bool session_feature_essay_pasting_allowed = 71 [(is_launch_controlled) = true];
   bool session_feature_essay_table_enabled = 76;
   PremiumStatus session_feature_excel_export = 64;
+  bool session_feature_focus_mode = 91 [(is_launch_controlled) = true];
+  bool session_feature_focus_mode_lock = 92 [(is_launch_controlled) = true];
   PremiumStatus session_feature_full_session_history = 65;
   bool session_feature_ihk_grading_scale = 82;
   bool session_feature_dach_standard_linear_grading_scale = 86 [(is_launch_controlled) = true];
