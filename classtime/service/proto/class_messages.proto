@@ -158,6 +158,14 @@ message GetClassesResponse {
   map<string, int32> student_count_by_class_id = 3;
 }
 
+message JoinClassRequest {
+  string class_code = 1;
+}
+
+message JoinClassResponse {
+  ClassInfo class_info = 1;
+}
+
 message GetGoogleClassroomAuthorizationUrlRequest {
   string account_id = 1;
 }
