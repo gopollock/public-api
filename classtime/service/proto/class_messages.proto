@@ -139,6 +139,7 @@ message AddStudentsRequest {
 
 message AddStudentsResponse {
   ClassInfo class_info = 1;
+  repeated ClassStudent students = 2;
 }
 
 message GetClassInfoRequest {
