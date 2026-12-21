@@ -33,6 +33,8 @@ message ClassInfo {
   string owner_classtime_id = 17;
   string period = 18;
   bool is_hidden = 20; // Set only for the requesting student.
+  repeated string collaborator_ids = 21;
+  string collaboration_organization_id = 22;
 }
 
 message ClassStudentInfo {
