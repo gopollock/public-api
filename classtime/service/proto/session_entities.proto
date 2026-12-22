@@ -338,6 +338,14 @@ message AnswerEmbeddingUsage {
   google.protobuf.Timestamp last_reset = 3;
 }
 
+// entity
+message AnswerGradingPrediction {
+  bytes prediction_input_hash = 1;
+  string grader_version = 2;
+  classtime.service.question.api.GradingPoint grading_points = 3;
+  string reasoning = 4;
+}
+
 message SessionExport {
   reserved 7;
   ReportType type = 1;
