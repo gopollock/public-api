@@ -144,10 +144,12 @@ message AddStudentsResponse {
 
 message GetClassInfoRequest {
   string class_id = 1;
+  bool should_include_students = 2;
 }
 
 message GetClassInfoResponse {
   ClassInfo class_info = 1;
+  repeated ClassStudent students = 2;
 }
 
 message GetClassesRequest {}
