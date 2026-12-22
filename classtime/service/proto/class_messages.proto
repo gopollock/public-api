@@ -128,7 +128,7 @@ message RemoveStudentsRequest {
 }
 
 message RemoveStudentsResponse {
-  ClassInfo class_info = 1;
+  reserved 1;
 }
 
 message AddStudentsRequest {
