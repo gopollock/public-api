@@ -354,6 +354,11 @@ message AiPrediction {
   int32 rubric_version = 4;
 }
 
+message AiPredictionRef {
+  int32 rubric_version = 1;
+  classtime.entity.EntityRef answer_prediction_ref = 2;
+}
+
 // Entity Nested under Participant
 message Answer {
   reserved 2, 100;
@@ -363,6 +368,7 @@ message Answer {
   classtime.entity.EntityRef manual_evaluation_with_embedding = 7;
   bool is_auto_submitted = 8;
   AiPrediction ai_prediction = 21;
+  AiPredictionRef ai_prediction_ref = 22;
   oneof evaluation {
     PartialEvaluation partial_evaluation = 4;
     Evaluation full_evaluation = 5;
